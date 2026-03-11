@@ -18,7 +18,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-METHOD_DIR = HERE.parent / "my_method"
+# METHOD_DIR = HERE.parent / "my_method"
+METHOD_DIR = HERE.parent / "PL_reduction_tools"
 sys.path.insert(0, str(METHOD_DIR))
 
 from coupling_map import Skeleton, Spectral_Coupling_Map
@@ -214,8 +215,8 @@ cm_fig.rect(
 # sliders
 # ----------------------------
 
-slider_x = Slider(start=0, end=Nx-1, step=1, value=0, title="PSF Bin X")
-slider_y = Slider(start=0, end=Ny-1, step=1, value=0, title="PSF Bin Y")
+slider_x = Slider(start=0, end=Nx-1, step=1, value=Nx//2, title="PSF Bin X")
+slider_y = Slider(start=0, end=Ny-1, step=1, value=Nx//2, title="PSF Bin Y")
 slider_t = Slider(start=0, end=0, step=1, value=0, title="Frame")
 
 psf_vmin_slider = Slider(start=0, end=1, value=0, step=0.01, title="PSF vmin")
